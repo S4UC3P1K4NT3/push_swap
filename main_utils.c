@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 12:49:03 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/11/30 05:05:09 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 05:07:17 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,6 @@ int	is_integer(char *str)
 	int	i;
 
 	i = 0;
-	printf("test pour : '%s' \n", str);
 	while ((str[i] <= 13 && str[i] >= 9) || str[i] == 32)
 		i++;
 	if (str[i] == '+' || str[i] == '-')
@@ -67,12 +66,7 @@ int	is_integer(char *str)
 	while ((str[i] <= 13 && str[i] >= 9) || str[i] == 32)
 		i++;
 	if (str[i] == '\0')
-	{
-		printf("il rentre '%s'.\n", str);
 		return (int_max_check(str));
-	}
-	else
-		printf("ne rentre pas : '%s' \n", str);
 	return (-1);
 }
 
