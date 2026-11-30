@@ -18,14 +18,13 @@ void	pb(t_stack **lstb, t_stack **lsta)
 
 	if (!lstb || !lsta || !*lsta)
 		return ;
-	tmp = ft_stacklast(*lsta);
-	*lsta = tmp->prev;
+	tmp = ft_stackfirst(*lsta);
+	*lsta = tmp->next;
 	if (*lsta)
-		(*lsta)->next = NULL;
-	tmp->prev = ft_stacklast(*lstb);
-	if (tmp->prev)
-		tmp->prev->next = tmp;
-	else
-		*lstb = tmp;
-	tmp->next = NULL;
+		(*lsta)->prev = NULL;
+	tmp->prev = NULL;
+	tmp->next = *lstb;
+	if (*lstb)
+		(*lstb)->prev = tmp;
+	*lstb = tmp;
 }

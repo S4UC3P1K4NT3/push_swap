@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 04:26:14 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 04:27:58 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,6 @@ static int	sort(int strategy, t_stack **a, t_stack **b)
 		return (bubble_sort(a), print_nodes(*a));
 	else
 	{
-		printf("Le disorder : %f\n", compute_disorder(*a));
 		if (compute_disorder(*a) < 0.2)
 			return (bubble_sort(a), print_nodes(*a));
 		else if (compute_disorder(*a) >= 0.2 && compute_disorder(*a) < 0.5)

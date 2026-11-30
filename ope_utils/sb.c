@@ -18,9 +18,9 @@ void	sb(t_stack **lst)
 
 	if (!lst || !*lst)
 		return ;
-	if (!ft_stacklast(*lst)->prev)
+	if (!(*lst)->next)
 		return ;
-	tmp = ft_stacklast(*lst)->content;
-	ft_stacklast(*lst)->content = ft_stacklast(*lst)->prev->content;
-	ft_stacklast(*lst)->prev->content = tmp;
+	tmp = (*lst)->content;
+	(*lst)->content = (*lst)->next->content;
+	(*lst)->next->content = tmp;
 }

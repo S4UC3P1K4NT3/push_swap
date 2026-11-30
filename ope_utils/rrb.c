@@ -21,8 +21,9 @@ void	rrb(t_stack **lst)
 		return ;
 	last = ft_stacklast(*lst);
 	tmp = *lst;
-	tmp->next->prev = NULL;
-	tmp->next = NULL;
-	tmp->prev = last;
+	last->prev->next = NULL;
+	last->prev = NULL;
 	last->next = tmp;
+	tmp->prev = last;
+	*lst = last;
 }

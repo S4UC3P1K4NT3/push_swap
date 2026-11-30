@@ -12,28 +12,28 @@
 
 #include "push_swap.h"
 
-static size_t	minp(t_stack *b)
+static size_t	maxp(t_stack *b)
 {
 	t_stack	*tmp;
 	size_t	pos;
-	size_t	minp;
-	int		min;
+	size_t	maxp;
+	int		max;
 
-	tmp = ft_stacklast(b);
-	min = tmp->content;
-	minp = 0;
+	tmp = ft_stackfirst(b);
+	max = tmp->content;
+	maxp = 0;
 	pos = 0;
 	while (tmp)
 	{
-		if (tmp->content < min)
+		if (tmp->content > max)
 		{
-			min = tmp->content;
-			minp = pos;
+			max = tmp->content;
+			maxp = pos;
 		}
-		tmp = tmp->prev;
+		tmp = tmp->next;
 		pos++;
 	}
-	return (minp);
+	return (maxp);
 }
 
 static void	smol_sort(t_stack **a, t_stack **b)
@@ -47,7 +47,7 @@ static void	smol_sort(t_stack **a, t_stack **b)
 	i = 0;
 	while (i < len)
 	{
-		pos = minp(*b);
+		pos = maxp(*b);
 		j = 0;
 		while (j < pos)
 		{
@@ -68,8 +68,8 @@ static void	move_bucket(t_stack **a, t_stack **b, long minv, long maxv)
 	j = 0;
 	while (j++ < len)
 	{
-		if (ft_stacklast(*a)->content >= minv
-			&& ft_stacklast(*a)->content <= maxv)
+		if (ft_stackfirst(*a)->content >= minv
+			&& ft_stackfirst(*a)->content <= maxv)
 			pb(b, a);
 		else
 			ra(a);
