@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 04:21:50 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 04:26:14 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,5 +124,7 @@ int	main(int argc, char *argv[])
 			return (get_error(argv[i], strategy, a_stack));
 		i++;
 	}
+	if (ft_stacklen(a_stack) == 0)
+		return (get_error("", strategy, a_stack));
 	return (sort(strategy, &a_stack, &b_stack));
 }
