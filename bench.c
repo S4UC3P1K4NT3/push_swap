@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:55:38 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/11/30 10:56:41 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:59:09 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,16 +38,16 @@ static char	*get_strategy(int *strategy, double disorder)
 	return (str);
 }
 
-static void	print_bench(t_bench **ops, int *strategy, double disorder)
+static void	print_bench(t_bench ops, int *strategy, double disorder)
 {
 	char	*str;
 
 	str = get_strategy(strategy, disorder);
 	ft_printf("[bench] disorder : %d%%\n", disorder);
 	ft_printf("[bench] strategy : %s\n", str);
-	ft_printf("[bench] total_ops : %d\n", t_bench.total);
-	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb %d\n", t_bench.nb_sa, t_bench.nb_sb, t_bench.nb_ss, t_bench.nb_pa, t_bench.nb_pb, t_bench.nb_pb);
-	ft_printf("[bench] ra %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n", t_bench.nb_ra, t_bench.nb_rb, t_bench.nb_rr, t_bench.nb_rra, t_bench.nb_rrb, t_bench.nb_rrr);
+	ft_printf("[bench] total_ops : %d\n", ops.total);
+	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb %d\n", ops.nb_sa, ops.nb_sb, ops.nb_ss, ops.nb_pa, ops.nb_pb, ops.nb_pb);
+	ft_printf("[bench] ra %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n", ops.nb_ra, ops.nb_rb, ops.nb_rr, ops.nb_rra, ops.nb_rrb, ops.nb_rrr);
 }
 
 void	bench(void)
