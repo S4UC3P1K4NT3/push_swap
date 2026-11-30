@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:48:03 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 05:04:59 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 05:54:39 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ static void	move_bucket(t_stack **a, t_stack **b, long minv, long maxv)
 	while (j++ < len)
 	{
 		if (ft_stackfirst(*a)->content >= minv
-				&& ft_stackfirst(*a)->content <= maxv)
-		pb(b, a);
+			&& ft_stackfirst(*a)->content <= maxv)
+			pb(b, a);
 		else
 			ra(a);
 	}

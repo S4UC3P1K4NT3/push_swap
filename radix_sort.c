@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 10:56:43 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 05:05:29 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 05:56:20 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	bnrylen(int max_rank)
 	return (i);
 }
 
-static int	ranknmb(t_stack *a, int value)
+static int	ranknmb(t_stack *a, t_stack *b, int value)
 {
 	int	i;
 
@@ -37,59 +37,47 @@ static int	ranknmb(t_stack *a, int value)
 			i++;
 		a = a->next;
 	}
+	b = ft_stackfirst(b);
+	while (b)
+	{
+		if (b->content < value)
+			i++;
+		b = b->next;
+	}
 	return (i);
 }
 
-static char	*itob(int nmb, int bits)
+static void	radix_uno(t_stack **a, t_stack **b, size_t len, int bit)
 {
-	char	*res;
-	int		i;
+	size_t	i;
+	int		j;
 
-	res = malloc((bits + 1) * sizeof(char));
-	if (!res)
-		return (NULL);
 	i = 0;
-	while (i < bits)
+	while (i++ < len)
 	{
-		res[i] = nmb % 2 + '0';
-		nmb /= 2;
-		i++;
+		j = ranknmb(*a, *b, ft_stackfirst(*a)->content);
+		if (((j >> bit) & 1) == 0)
+			pb(b, a);
+		else
+			ra(a);
 	}
-	res[i] = '\0';
-	return (res);
+	while (*b)
+		pa(a, b);
 }
 
 void	radix_sort(t_stack **a, t_stack **b)
 {
 	size_t	len;
-	size_t	i;
-	int		bits;
+	int		i;
 	int		j;
-	char	*bi;
 
 	if (!a || !b)
 		return ;
 	len = ft_stacklen(*a);
 	if (len < 2)
 		return ;
-	bits = bnrylen((int) len - 1);
+	i = bnrylen((int) len - 1);
 	j = 0;
-	while (j < bits)
-	{
-		i = 0;
-		while (i++ < len)
-		{
-			bi = itob(ranknmb(*a, ft_stackfirst(*a)->content), bits);
-			if (!bi)
-				return ;
-			if (bi[j] == '0')
-				pb(b, a);
-			else
-				ra(a);
-			free(bi);
-		}
-		while (*b)
-			pa(a, b);
-		j++;
-	}
+	while (j < i)
+		radix_uno(a, b, len, j++);
 }
