@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/28 09:48:16 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 08:32:11 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,23 @@ typedef struct s_stack
 	int				content;
 	struct s_stack	*next;
 }	t_stack;
+
+typedef struct s_bench
+{
+	int	total;
+	int	nb_pa;
+	int	nb_pb;
+	int	nb_ra;
+	int	nb_rb;
+	int	nb_rr;
+	int	nb_rra;
+	int	nb_rrb;
+	int	nb_rrr;
+	int	nb_sa;
+	int	nb_sb;
+	int	nb_ss;
+}	t_bench;
+
 int		check4flags(char *str);
 int		is_integer(char *str);
 int		is_flag(char *str, char *flag);

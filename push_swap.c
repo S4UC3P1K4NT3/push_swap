@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 07:25:16 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 08:43:43 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,13 +69,13 @@ double	compute_disorder(t_stack *a)
 	return ((double) mistakes / (double) total_pairs);
 }
 
-static int	sort(int strategy, t_stack **a, t_stack **b)
+static int	sort(int *strategy, t_stack **a, t_stack **b)
 {
-	if (strategy == 3)
+	if (*strategy == 3)
 		return (radix_sort(a, b), print_nodes(*a));
-	else if (strategy == 2)
+	else if (*strategy == 2)
 		return (bucket_sort(a, b), print_nodes(*a));
-	else if (strategy == 1)
+	else if (*strategy == 1)
 		return (bubble_sort(a), print_nodes(*a));
 	else
 	{
