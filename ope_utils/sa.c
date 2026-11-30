@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 09:47:57 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 05:04:51 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 05:31:26 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,5 @@ void	sa(t_stack **lst)
 	tmp = (*lst)->content;
 	(*lst)->content = (*lst)->next->content;
 	(*lst)->next->content = tmp;
+	ft_printf("sa\n");
 }

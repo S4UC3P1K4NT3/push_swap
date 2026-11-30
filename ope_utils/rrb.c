@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 14:00:50 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/11/20 14:02:36 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 05:31:34 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,4 +26,5 @@ void	rrb(t_stack **lst)
 	last->next = tmp;
 	tmp->prev = last;
 	*lst = last;
+	ft_printf("rrb\n");
 }

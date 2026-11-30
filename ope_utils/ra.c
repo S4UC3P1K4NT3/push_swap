@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 09:47:45 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 05:04:38 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 05:31:39 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,5 @@ void	ra(t_stack **lst)
 	tmp->next = NULL;
 	tmp->prev = ft_stacklast(*lst);
 	tmp->prev->next = tmp;
+	ft_printf("ra\n");
 }

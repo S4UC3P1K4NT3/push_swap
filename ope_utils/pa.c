@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 09:47:35 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/11/30 05:02:39 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 05:31:44 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,4 +27,5 @@ void	pa(t_stack **lsta, t_stack **lstb)
 	if (*lsta)
 		(*lsta)->prev = tmp;
 	*lsta = tmp;
+	ft_printf("pa\n");
 }
