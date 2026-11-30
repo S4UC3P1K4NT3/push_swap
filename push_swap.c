@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 05:58:21 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/11/30 07:25:16 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ static int	sort(int strategy, t_stack **a, t_stack **b)
 	else
 	{
 		if (compute_disorder(*a) < 0.2)
-			return (bubble_sort(a), 0);
+			return (bubble_sort(a), print_nodes(*a));
 		else if (compute_disorder(*a) >= 0.2 && compute_disorder(*a) < 0.5)
 			return (bucket_sort(a, b), print_nodes(*a));
 		else
@@ -120,7 +120,7 @@ int	main(int argc, char *argv[])
 	while (i < argc)
 	{
 		if (parsearg(argv[i], &a_stack, &strategy, &split) < 0)
-			return (get_error(argv[i], strategy, a_stack));
+			return (get_error("", strategy, a_stack));
 		i++;
 	}
 	if (ft_stacklen(a_stack) == 0)
