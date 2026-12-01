@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 10:53:54 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 07:50:44 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:37:57 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	parsearg(char *arg, t_stack **a_stack, int *strategy, int *split)
 		return (-1);
 	tab = ft_split(arg, ' ');
 	if (!tab || !tab[0])
-	return (freetab(tab), -1);
+		return (freetab(tab), -1);
 	while (tab[j] && error == 0)
 		error = addnmb(tab[j++], a_stack, strategy);
 	return (freetab(tab), error);

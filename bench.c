@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:55:38 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/11/30 10:59:09 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:41:51 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,19 +21,19 @@ static char	*get_strategy(int *strategy, double disorder)
 	char	*str;
 
 	if (*strategy == 1)
-		*str = "Simple";
+		str = "Simple";
 	else if (*strategy == 2)
-		*str = "Medium";
+		str = "Medium";
 	else if (*strategy == 3)
-		*str == "Complex";
+		str = "Complex";
 	else
 	{
 		if (disorder < 0.2)
-			*str = "Adaptive  / O(n²)";
+			str = "Adaptive  / O(n²)";
 		else if (disorder >= 0.2 && disorder < 0.5)
-			*str = "Adaptive / O(n√n)";
+			str = "Adaptive / O(n√n)";
 		else
-			*str = "Adaptive / O(n log n)";
+			str = "Adaptive / O(n log n)";
 	}
 	return (str);
 }
