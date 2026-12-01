@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 10:53:54 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/01 11:37:57 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:01:37 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static int	addnmb(char *word, t_stack **a_stack, int *strategy)
 	return (0);
 }
 
-int	parsearg(char *arg, t_stack **a_stack, int *strategy, int *split)
+int	parsearg(char *arg, t_stack **a_stack, int *strategy)
 {
 	char	**tab;
 	int		j;
@@ -46,17 +46,8 @@ int	parsearg(char *arg, t_stack **a_stack, int *strategy, int *split)
 	i = 0;
 	j = 0;
 	error = 0;
-	(void) split;
 	while (arg[i] && arg[i] != ' ')
 		i++;
-	if (arg[i])
-	{
-		if (*split || ft_stacklen(*a_stack) > 0)
-			return (-1);
-		*split = 1;
-	}
-	else if (*split && check4flags(arg) == 0)
-		return (-1);
 	tab = ft_split(arg, ' ');
 	if (!tab || !tab[0])
 		return (freetab(tab), -1);

@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 08:43:43 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:01:13 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,6 @@ int	main(int argc, char *argv[])
 {
 	int		strategy;
 	int		i;
-	int		split;
 	t_stack	*a_stack;
 	t_stack	*b_stack;
 
@@ -114,16 +113,15 @@ int	main(int argc, char *argv[])
 	b_stack = NULL;
 	strategy = 5;
 	i = 1;
-	split = 0;
 	if (argc == 1)
 		return (0);
 	while (i < argc)
 	{
-		if (parsearg(argv[i], &a_stack, &strategy, &split) < 0)
+		if (parsearg(argv[i], &a_stack, &strategy) < 0)
 			return (get_error("", strategy, a_stack));
 		i++;
 	}
 	if (ft_stacklen(a_stack) == 0)
 		return (get_error("", strategy, a_stack));
-	return (sort(strategy, &a_stack, &b_stack));
+	return (sort(&strategy, &a_stack, &b_stack));
 }

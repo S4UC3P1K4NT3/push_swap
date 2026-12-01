@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 08:32:11 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:00:05 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,9 @@ typedef struct s_stack
 
 typedef struct s_bench
 {
-	int	total;
+	char	*strategy_name;
+
+	int	total_ops;
 	int	nb_pa;
 	int	nb_pb;
 	int	nb_ra;
@@ -65,5 +67,5 @@ void	bucket_sort(t_stack **a, t_stack **b);
 double	compute_disorder(t_stack *a);
 void	bubble_sort(t_stack **a);
 void	radix_sort(t_stack **a, t_stack **b);
-int		parsearg(char *arg, t_stack **a_stack, int *strategy, int *split);
+int		parsearg(char *arg, t_stack **a_stack, int *strategy);
 #endif

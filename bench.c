@@ -6,50 +6,24 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:55:38 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/12/01 11:41:51 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:58:59 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static double	get_disorder(double disorder)
-{
-}
+// static double	get_disorder(double disorder)
+// {
+// }
 
-static char	*get_strategy(int *strategy, double disorder)
-{
-	char	*str;
+// static char	*get_strategy(int *strategy, double disorder)
+// {
+// }
 
-	if (*strategy == 1)
-		str = "Simple";
-	else if (*strategy == 2)
-		str = "Medium";
-	else if (*strategy == 3)
-		str = "Complex";
-	else
-	{
-		if (disorder < 0.2)
-			str = "Adaptive  / O(n²)";
-		else if (disorder >= 0.2 && disorder < 0.5)
-			str = "Adaptive / O(n√n)";
-		else
-			str = "Adaptive / O(n log n)";
-	}
-	return (str);
-}
+// static void	print_bench(void)
+// {
+// }
 
-static void	print_bench(t_bench ops, int *strategy, double disorder)
-{
-	char	*str;
-
-	str = get_strategy(strategy, disorder);
-	ft_printf("[bench] disorder : %d%%\n", disorder);
-	ft_printf("[bench] strategy : %s\n", str);
-	ft_printf("[bench] total_ops : %d\n", ops.total);
-	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb %d\n", ops.nb_sa, ops.nb_sb, ops.nb_ss, ops.nb_pa, ops.nb_pb, ops.nb_pb);
-	ft_printf("[bench] ra %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n", ops.nb_ra, ops.nb_rb, ops.nb_rr, ops.nb_rra, ops.nb_rrb, ops.nb_rrr);
-}
-
-void	bench(void)
-{
-}
+// void	bench(void)
+// {
+// }
