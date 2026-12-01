@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/01 13:01:13 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:11:04 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,19 +89,6 @@ static int	sort(int *strategy, t_stack **a, t_stack **b)
 	return (0);
 }
 
-static int	get_error(char *er, int strategy, t_stack *a)
-{
-	if (strategy != 5 && check4flags(er) > 0)
-		ft_printf("too much flags used \"%s\", aborting.\n", er);
-	else if (dupecheck(er, a) == 1)
-		ft_printf("numbers cannot be duplicates \"%s\", aborting.\n", er);
-	else if (check4flags(er) == -2)
-		ft_printf("value goes beyond integer's limits \"%s\", aborting.\n", er);
-	else
-		ft_printf("invalid arguments given, aborting.\n");
-	return (1);
-}
-
 int	main(int argc, char *argv[])
 {
 	int		strategy;
@@ -118,10 +105,10 @@ int	main(int argc, char *argv[])
 	while (i < argc)
 	{
 		if (parsearg(argv[i], &a_stack, &strategy) < 0)
-			return (get_error("", strategy, a_stack));
+			return (ft_putstr_fd("Error\n", 2));
 		i++;
 	}
 	if (ft_stacklen(a_stack) == 0)
-		return (get_error("", strategy, a_stack));
+		return (ft_putstr_fd("Error\n", 2));
 	return (sort(&strategy, &a_stack, &b_stack));
 }
