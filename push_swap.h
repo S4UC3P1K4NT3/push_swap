@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/02 18:08:43 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:09:47 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,11 +75,12 @@ void	rr(t_stack **lsta, t_stack **lstb, t_bench *bench);
 void	rra(t_stack **lst, t_bench *bench);
 void	rrb(t_stack **lst, t_bench *bench);
 void	rrr(t_stack **lsta, t_stack **lstb, t_bench *bench);
-void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench);
-double	compute_disorder(t_stack *a);
+
 void	bubble_sort(t_stack **a, t_bench *bench);
+void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
-void	bench_total(t_bench *bench);
+double	compute_disorder(t_stack *a);
+
 int		parsearg(char *arg, t_stack **a_stack, int *strategy);
 void	print_bench(double disorder, int strategy, t_bench *bench);
 #endif
