@@ -42,18 +42,23 @@ static void	smol_sort(t_stack **a, t_stack **b, t_bench *bench)
 	size_t	pos;
 	size_t	i;
 	size_t	j;
+	size_t	current_len;
 
 	len = ft_stacklen(*b);
 	i = 0;
 	while (i < len)
 	{
+		current_len = ft_stacklen(*b);
 		pos = maxp(*b);
 		j = 0;
-		while (j < pos)
+		if (pos > current_len / 2)
 		{
-			rb(b, bench);
-			j++;
+			while (j++ < current_len - pos)
+				rrb(b, bench);
 		}
+		else
+			while (j++ < pos)
+				rb(b, bench);
 		pa(a, b, bench);
 		i++;
 	}
@@ -64,14 +69,24 @@ static void	move_bucket(t_stack **a, t_stack **b,
 {
 	size_t	j;
 	size_t	len;
+	size_t	blen;
 
 	len = ft_stacklen(*a);
+	blen = ft_stacklen(*b);
 	j = 0;
 	while (j++ < len)
 	{
 		if (ft_stackfirst(*a)->content >= bucket->min
 			&& ft_stackfirst(*a)->content <= bucket->max)
+		{
 			pb(b, a, bench);
+			blen++;
+			if (ft_stackfirst(*b)->content
+				< bucket->min + (bucket->max - bucket->min) / 2)
+				rb(b, bench);
+		}
+		else if (blen > 1)
+			rr(a, b, bench);
 		else
 			ra(a, bench);
 	}

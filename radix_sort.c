@@ -12,65 +12,77 @@
 
 #include "push_swap.h"
 
-static int	sorted_check(t_stack *a)
-{
-	int	mistakes;
-
-	mistakes = 0;
-	while (a->next)
-	{
-		if (a->content > a->next->content)
-			mistakes += 1;
-		a = a->next;
-	}
-	return (mistakes);
-}
-
-static int	bnrylen(int max_rank)
-{
-	int	i;
-
-	i = 0;
-	while (max_rank)
-	{
-		i++;
-		max_rank /= 2;
-	}
-	return (i);
-}
-
-static int	ranknmb(t_stack *a, t_stack *b, int value)
-{
-	int	i;
-
-	i = 0;
-	a = ft_stackfirst(a);
-	while (a)
-	{
-		if (a->content < value)
-			i++;
-		a = a->next;
-	}
-	b = ft_stackfirst(b);
-	while (b)
-	{
-		if (b->content < value)
-			i++;
-		b = b->next;
-	}
-	return (i);
-}
-
-static void	radix_uno(t_stack **a, t_stack **b, t_radix *radix)
+static void	insertion_sort(int *values, size_t len)
 {
 	size_t	i;
-	int		j;
+	size_t	j;
+	int		value;
+
+	i = 1;
+	while (i < len)
+	{
+		value = values[i];
+		j = i;
+		while (j > 0 && values[j - 1] > value)
+		{
+			values[j] = values[j - 1];
+			j--;
+		}
+		values[j] = value;
+		i++;
+	}
+}
+
+static int	normalize(t_stack *a, size_t len)
+{
+	t_stack	*node;
+	int		*values;
+	size_t	i;
+
+	values = malloc(sizeof(int) * len);
+	if (!values)
+		return (0);
+	node = ft_stackfirst(a);
+	i = 0;
+	while (node)
+	{
+		values[i++] = node->content;
+		node = node->next;
+	}
+	insertion_sort(values, len);
+	node = ft_stackfirst(a);
+	while (node)
+	{
+		i = 0;
+		while (values[i] != node->content)
+			i++;
+		node->content = (int)i;
+		node = node->next;
+	}
+	return (free(values), 1);
+}
+
+static int	bit_count(size_t len)
+{
+	int	bits;
+
+	bits = 0;
+	while (len > 0)
+	{
+		bits++;
+		len >>= 1;
+	}
+	return (bits);
+}
+
+static void	radix_pass(t_stack **a, t_stack **b, t_radix *radix)
+{
+	size_t	i;
 
 	i = 0;
 	while (i++ < radix->len)
 	{
-		j = ranknmb(*a, *b, ft_stackfirst(*a)->content);
-		if (((j >> radix->bit) & 1) == 0)
+		if (((ft_stackfirst(*a)->content >> radix->bit) & 1) == 0)
 			pb(b, a, radix->bench);
 		else
 			ra(a, radix->bench);
@@ -82,16 +94,16 @@ static void	radix_uno(t_stack **a, t_stack **b, t_radix *radix)
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	size_t	len;
-	int		i;
-	int		j;
+	int		bit;
+	int		bits;
 
-	if (!a || !b)
+	if (!a || !b || ft_stacklen(*a) < 2)
 		return ;
 	len = ft_stacklen(*a);
-	if (len < 2)
+	if (!normalize(*a, len))
 		return ;
-	i = bnrylen((int) len - 1);
-	j = 0;
-	while (j < i && sorted_check(*a) > 0)
-		radix_uno(a, b, &(t_radix){len, j++, bench});
+	bits = bit_count(len - 1);
+	bit = 0;
+	while (bit < bits)
+		radix_pass(a, b, &(t_radix){len, bit++, bench});
 }

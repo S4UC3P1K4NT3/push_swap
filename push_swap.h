@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/02 18:39:41 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:22:29 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,6 @@ t_stack	*ft_stacklast(t_stack *lst);
 t_stack	*ft_stackfirst(t_stack *lst);
 size_t	ft_stacklen(t_stack *stack);
 int		dupecheck(char *str, t_stack *lst);
-
 void	sa(t_stack **lst, t_bench *bench);
 void	sb(t_stack **lst, t_bench *bench);
 void	ss(t_stack **lsta, t_stack **lstb, t_bench *bench);
@@ -86,12 +85,10 @@ void	rr(t_stack **lsta, t_stack **lstb, t_bench *bench);
 void	rra(t_stack **lst, t_bench *bench);
 void	rrb(t_stack **lst, t_bench *bench);
 void	rrr(t_stack **lsta, t_stack **lstb, t_bench *bench);
-
 void	bubble_sort(t_stack **a, t_bench *bench);
 void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
 double	compute_disorder(t_stack *a);
-
-int	parsearg(char *arg, t_stack **a, int *strategy, int *bench_on);
-int	benchmark(double disorder, int strategy, t_bench *bench);
+int		parsearg(char *arg, t_stack **a, int *strategy, int *bench_on);
+int		benchmark(double disorder, int strategy, t_bench *bench);
 #endif

@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:55:38 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/12/02 18:57:13 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:23:04 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ static void	bench_total(t_bench *bench)
 	if (!bench)
 		return ;
 	bench->total_ops = bench->nb_pa + bench->nb_pb + bench->nb_ra
-	+bench->nb_rb + bench->nb_rr + bench->nb_rra + bench->nb_rrb
-	+bench->nb_rrr + bench->nb_sa + bench->nb_sb + bench->nb_ss;
+		+bench->nb_rb + bench->nb_rr + bench->nb_rra + bench->nb_rrb
+		+bench->nb_rrr + bench->nb_sa + bench->nb_sb + bench->nb_ss;
 }
 
 static void	print_all_ops(t_bench *bench)
