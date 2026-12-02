@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/02 18:24:33 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:26:10 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,19 +24,6 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
-typedef struct s_bucket
-{
-	long	min;
-	long	max;
-}	t_bucket;
-
-typedef struct s_radix
-{
-	size_t	len;
-	int		bit;
-	t_bench	*bench;
-}	t_radix;
-
 typedef struct s_bench
 {
 	char	*strategy_name;
@@ -53,6 +40,19 @@ typedef struct s_bench
 	int		nb_sb;
 	int		nb_ss;
 }	t_bench;
+
+typedef struct s_bucket
+{
+	long	min;
+	long	max;
+}	t_bucket;
+
+typedef struct s_radix
+{
+	size_t	len;
+	int		bit;
+	t_bench	*bench;
+}	t_radix;
 
 int		check4flags(char *str);
 int		is_integer(char *str);
