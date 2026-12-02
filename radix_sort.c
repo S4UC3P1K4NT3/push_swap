@@ -6,25 +6,11 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/22 10:56:43 by username         #+#    #+#              */
-/*   Updated: 2026/12/02 03:55:11 by username        ###   ########.fr        */
+/*   Updated: 2026/12/02 03:57:12 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	sorted_check(t_stack *a)
-{
-	int	mistakes;
-
-	mistakes = 0;
-	while (a->next)
-	{
-		if (a->content > a->next->content)
-			mistakes += 1;
-		a = a->next;
-	}
-	return (mistakes);
-}
 
 static int	bnrylen(int max_rank)
 {
@@ -92,6 +78,6 @@ void	radix_sort(t_stack **a, t_stack **b)
 		return ;
 	i = bnrylen((int) len - 1);
 	j = 0;
-	while (j < i && sorted_check(*a) > 0)
+	while (j < i)
 		radix_uno(a, b, len, j++);
 }
