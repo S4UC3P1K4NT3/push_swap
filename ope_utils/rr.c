@@ -6,13 +6,13 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 10:30:47 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/12/02 17:10:06 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:10:43 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	rotate_r(t_stack **lst)
+static void	rotate_r(t_stack **lst)
 {
 	t_stack	*tmp;
 

@@ -6,13 +6,13 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 09:47:57 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/30 05:31:26 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:10:49 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	sa(t_stack **lst, t_bench *bench)
+static void	sa(t_stack **lst, t_bench *bench)
 {
 	int	tmp;
 
