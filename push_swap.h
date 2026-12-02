@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/02 18:26:10 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:39:41 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,17 @@ typedef struct s_radix
 	int		bit;
 	t_bench	*bench;
 }	t_radix;
+
+typedef struct s_main
+{
+	int		strat;
+	int		i;
+	int		b_on;
+	t_stack	*a;
+	t_stack	*b_stack;
+	t_bench	bench;
+	double	disorder;
+}	t_main;
 
 int		check4flags(char *str);
 int		is_integer(char *str);

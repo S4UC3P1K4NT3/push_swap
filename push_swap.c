@@ -6,39 +6,11 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 18:25:32 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:43:01 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	print_nodes(t_stack *stack)
-{
-	stack = ft_stackfirst(stack);
-	// ft_printf("=====================================================");
-	// ft_printf("==================\n\n");
-	// ft_printf("██████╗ ██╗   ██╗███████╗██╗  ██╗    ");
-	// ft_printf("███████╗██╗    ██╗ █████╗ ██████╗ \n");
-	// ft_printf("██╔══██╗██║   ██║██╔════╝██║  ██║    ");
-	// ft_printf("██╔════╝██║    ██║██╔══██╗██╔══██╗\n");
-	// ft_printf("██████╔╝██║   ██║███████╗███████║    ");
-	// ft_printf("███████╗██║ █╗ ██║███████║██████╔╝\n");
-	// ft_printf("██╔═══╝ ██║   ██║╚════██║██╔══██║    ");
-	// ft_printf("╚════██║██║███╗██║██╔══██║██╔═══╝ \n");
-	// ft_printf("██║     ╚██████╔╝███████║██║  ██║    ");
-	// ft_printf("███████║╚███╔███╔╝██║  ██║██║     \n");
-	// ft_printf("╚═╝      ╚═════╝ ╚══════╝╚═╝  ╚═╝    ");
-	// ft_printf("╚══════╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝     \n");
-	// ft_printf("=====================================================");
-	// ft_printf("==================\n\n");
-	while (stack != NULL)
-	{
-		ft_printf("%d ", stack->content);
-		stack = stack->next;
-	}
-	ft_printf("\n");
-	return (0);
-}
 
 double	compute_disorder(t_stack *a)
 {
@@ -69,56 +41,46 @@ double	compute_disorder(t_stack *a)
 	return ((double) mistakes / (double) total_pairs);
 }
 
-static int	sort(int *strategy, t_stack **a, t_stack **b, t_bench *bench)
+static void	sort(int *strategy, t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (compute_disorder(*a) == 0.0)
-		return (print_nodes(*a));
+		return ;
 	if (*strategy == 3)
-		return (radix_sort(a, b, bench), print_nodes(*a));
+		return (radix_sort(a, b, bench));
 	else if (*strategy == 2)
-		return (bucket_sort(a, b, bench), print_nodes(*a));
+		return (bucket_sort(a, b, bench));
 	else if (*strategy == 1)
-		return (bubble_sort(a, bench), print_nodes(*a));
+		return (bubble_sort(a, bench));
 	else
 	{
 		if (compute_disorder(*a) < 0.2)
-			return (bubble_sort(a, bench), print_nodes(*a));
+			return (bubble_sort(a, bench));
 		else if (compute_disorder(*a) >= 0.2 && compute_disorder(*a) < 0.5)
-			return (bucket_sort(a, b, bench), print_nodes(*a));
+			return (bucket_sort(a, b, bench));
 		else
-			return (radix_sort(a, b, bench), print_nodes(*a));
+			return (radix_sort(a, b, bench));
 	}
-	return (0);
 }
 
 int	main(int argc, char *argv[])
 {
-	int		strategy;
-	int		i;
-	int		bench_enabled;
-	t_stack	*a_stack;
-	t_stack	*b_stack;
-	t_bench	bench;
-	double	disorder;
+	t_main	main;
 
-	a_stack = NULL;
-	b_stack = NULL;
-	strategy = 5;
-	bench_enabled = 0;
-	i = 1;
-	ft_bzero(&bench, sizeof(bench));
+	ft_bzero(&main, sizeof(main));
+	main.strat = 5;
+	main.i = 1;
 	if (argc == 1)
 		return (0);
-	while (i < argc)
+	while (main.i < argc)
 	{
-		if (parsearg(argv[i++], &a_stack, &strategy, &bench_enabled) < 0)
+		if (parsearg(argv[main.i++], &main.a, &main.strat, &main.b_on) < 0)
 			return (ft_putstr_fd("Error\n", 2));
 	}
-	if (ft_stacklen(a_stack) == 0)
+	if (!ft_stacklen(main.a))
 		return (ft_putstr_fd("Error\n", 2));
-	disorder = compute_disorder(a_stack);
-	sort(&strategy, &a_stack, &b_stack, &bench);
-	if (bench_enabled)
-		return (benchmark(disorder, strategy, &bench));
+	main.disorder = compute_disorder(main.a);
+	sort(&main.strat, &main.a, &main.b_stack, &main.bench);
+	if (main.b_on)
+		return (benchmark(main.disorder, main.strat, &main.bench));
 	return (0);
 }

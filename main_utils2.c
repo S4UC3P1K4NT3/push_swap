@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 10:53:54 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/02 18:25:29 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:33:10 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,17 @@ static void	freetab(char **tab)
 	free(tab);
 }
 
-static int addnmb(char * word, t_stack * *a_stack, int * strategy,
-	int	*bench_enabled)
+static int	addnmb(char *word, t_stack **a_stack, int *strategy, int *b_on)
 {
 	int	check;
 
 	if (is_flag(word, "--bench"))
-		return (*bench_enabled = 1, 0);
+	{
+		if (*b_on)
+			return (-1);
+		*b_on = 1;
+		return (0);
+	}
 	check = check4flags(word);
 	if (check > 0 && *strategy == 5)
 		*strategy = check;
