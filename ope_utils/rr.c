@@ -6,33 +6,30 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 10:30:47 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/12/02 14:51:22 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:10:06 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
+void	rotate_r(t_stack **lst)
+{
+	t_stack	*tmp;
+
+	if (!lst || ft_stacklen(*lst) < 2)
+		return ;
+	tmp = ft_stackfirst(*lst);
+	*lst = tmp->next;
+	(*lst)->prev = NULL;
+	tmp->next = NULL;
+	tmp->prev = ft_stacklast(*lst);
+	tmp->prev->next = tmp;
+}
+
 void	rr(t_stack **lsta, t_stack **lstb, t_bench *bench)
 {
-	t_stack	*tmpa;
-	t_stack	*tmpb;
-
-	if (!lsta || ft_stacklen(*lsta) < 2)
-		return ;
-	tmpa = ft_stackfirst(*lsta);
-	*lsta = tmpa->next;
-	(*lsta)->prev = NULL;
-	tmpa->next = NULL;
-	tmpa->prev = ft_stacklast(*lsta);
-	tmpa->prev->next = tmpa;
-	if (!lstb || ft_stacklen(*lstb) < 2)
-		return ;
-	tmpb = ft_stackfirst(*lstb);
-	*lstb = tmpb->next;
-	(*lstb)->prev = NULL;
-	tmpb->next = NULL;
-	tmpb->prev = ft_stacklast(*lstb);
-	tmpb->prev->next = tmpb;
+	rotate_r(lsta);
+	rotate_r(lstb);
 	if (bench)
 		bench->nb_rr++;
 	ft_printf("rr\n");

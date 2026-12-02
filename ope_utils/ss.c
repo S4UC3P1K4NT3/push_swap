@@ -6,31 +6,29 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 09:48:06 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/01 15:06:23 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:09:20 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
+void	swap_s(t_stack **lst)
+{
+	int	tmp;
+
+	if (!lst || !*lst)
+		return ;
+	if (!(*lst)->next)
+		return ;
+	tmp = (*lst)->content;
+	(*lst)->content = (*lst)->next->content;
+	(*lst)->next->content = tmp;
+}
+
 void	ss(t_stack **lsta, t_stack **lstb, t_bench *bench)
 {
-	int	tmpa;
-	int	tmpb;
-
-	if (!lsta || !*lsta)
-		return ;
-	if (!(*lsta)->next)
-		return ;
-	tmpa = (*lsta)->content;
-	(*lsta)->content = (*lsta)->next->content;
-	(*lsta)->next->content = tmpa;
-	if (!lstb || !*lstb)
-		return ;
-	if (!(*lstb)->next)
-		return ;
-	tmpb = (*lstb)->content;
-	(*lstb)->content = (*lstb)->next->content;
-	(*lstb)->next->content = tmpb;
+	swap_s(lsta);
+	swap_s(lstb);
 	if (bench)
 		bench->nb_ss++;
 	ft_printf("ss\n");
