@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:55:38 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/12/02 18:47:07 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:53:51 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static void	get_strategy(int strategy, double disorder)
 		else
 			ft_putstr_fd("Complex / O(n log n)", 2);
 	}
-	else
+	else if (disorder == 0)
 		ft_putstr_fd("None / (Already sorted)", 2);
 }
 
@@ -96,6 +96,8 @@ static int	print_bench(double disorder, int strategy, t_bench *bench)
 
 int	benchmark(double disorder, int strategy, t_bench *bench)
 {
+	if (disorder != disorder)
+		disorder = 0.0;
 	bench_total(bench);
 	return (print_bench(disorder, strategy, bench));
 }
