@@ -61,25 +61,25 @@ static int	ranknmb(t_stack *a, t_stack *b, int value)
 	return (i);
 }
 
-static void	radix_uno(t_stack **a, t_stack **b, size_t len, int bit)
+static void	radix_uno(t_stack **a, t_stack **b, t_radix *radix)
 {
 	size_t	i;
 	int		j;
 
 	i = 0;
-	while (i++ < len)
+	while (i++ < radix->len)
 	{
 		j = ranknmb(*a, *b, ft_stackfirst(*a)->content);
-		if (((j >> bit) & 1) == 0)
-			pb(b, a);
+		if (((j >> radix->bit) & 1) == 0)
+			pb(b, a, radix->bench);
 		else
-			ra(a);
+			ra(a, radix->bench);
 	}
 	while (*b)
-		pa(a, b);
+		pa(a, b, radix->bench);
 }
 
-void	radix_sort(t_stack **a, t_stack **b)
+void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	size_t	len;
 	int		i;
@@ -93,5 +93,5 @@ void	radix_sort(t_stack **a, t_stack **b)
 	i = bnrylen((int) len - 1);
 	j = 0;
 	while (j < i && sorted_check(*a) > 0)
-		radix_uno(a, b, len, j++);
+		radix_uno(a, b, &(t_radix){len, j++, bench});
 }

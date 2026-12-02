@@ -12,7 +12,7 @@
 
 #include "../push_swap.h"
 
-void	sb(t_stack **lst)
+void	sb(t_stack **lst, t_bench *bench)
 {
 	int	tmp;
 
@@ -23,5 +23,7 @@ void	sb(t_stack **lst)
 	tmp = (*lst)->content;
 	(*lst)->content = (*lst)->next->content;
 	(*lst)->next->content = tmp;
+	if (bench)
+		bench->nb_sb++;
 	ft_printf("sb\n");
 }

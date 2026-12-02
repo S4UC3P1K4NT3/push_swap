@@ -12,30 +12,29 @@
 
 #include "../push_swap.h"
 
-void	rrr(t_stack **lsta, t_stack **lstb)
+static void	reverse_rotate(t_stack **lst)
 {
-	t_stack	*tmpa;
-	t_stack	*lasta;
-	t_stack	*tmpb;
-	t_stack	*lastb;
+	t_stack	*last;
 
-	if (!lsta || ft_stacklen(*lsta) < 2)
+	last = ft_stacklast(*lst);
+	last->prev->next = NULL;
+	last->prev = NULL;
+	last->next = *lst;
+	(*lst)->prev = last;
+	*lst = last;
+}
+
+void	rrr(t_stack **lsta, t_stack **lstb, t_bench *bench)
+{
+	if (!lsta || !lstb)
 		return ;
-	lasta = ft_stacklast(*lsta);
-	tmpa = *lsta;
-	lasta->prev->next = NULL;
-	lasta->prev = NULL;
-	lasta->next = tmpa;
-	tmpa->prev = lasta;
-	*lsta = lasta;
-	if (!lstb || ft_stacklen(*lstb) < 2)
+	if (ft_stacklen(*lsta) < 2 && ft_stacklen(*lstb) < 2)
 		return ;
-	lastb = ft_stacklast(*lstb);
-	tmpb = *lstb;
-	lastb->prev->next = NULL;
-	lastb->prev = NULL;
-	lastb->next = tmpb;
-	tmpb->prev = lastb;
-	*lstb = lastb;
+	if (ft_stacklen(*lsta) >= 2)
+		reverse_rotate(lsta);
+	if (ft_stacklen(*lstb) >= 2)
+		reverse_rotate(lstb);
+	if (bench)
+		bench->nb_rrr++;
 	ft_printf("rrr\n");
 }

@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/01 13:00:05 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:09:22 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,23 +24,35 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
+typedef struct s_bucket
+{
+	long	min;
+	long	max;
+}	t_bucket;
+
 typedef struct s_bench
 {
 	char	*strategy_name;
-
-	int	total_ops;
-	int	nb_pa;
-	int	nb_pb;
-	int	nb_ra;
-	int	nb_rb;
-	int	nb_rr;
-	int	nb_rra;
-	int	nb_rrb;
-	int	nb_rrr;
-	int	nb_sa;
-	int	nb_sb;
-	int	nb_ss;
+	int		total_ops;
+	int		nb_pa;
+	int		nb_pb;
+	int		nb_ra;
+	int		nb_rb;
+	int		nb_rr;
+	int		nb_rra;
+	int		nb_rrb;
+	int		nb_rrr;
+	int		nb_sa;
+	int		nb_sb;
+	int		nb_ss;
 }	t_bench;
+
+typedef struct s_radix
+{
+	size_t	len;
+	int		bit;
+	t_bench	*bench;
+}	t_radix;
 
 int		check4flags(char *str);
 int		is_integer(char *str);
@@ -52,20 +64,21 @@ t_stack	*ft_stackfirst(t_stack *lst);
 size_t	ft_stacklen(t_stack *stack);
 int		dupecheck(char *str, t_stack *lst);
 
-void	sa(t_stack **lst);
-void	sb(t_stack **lst);
-void	ss(t_stack **lsta, t_stack **lstb);
-void	pa(t_stack **lsta, t_stack **lstb);
-void	pb(t_stack **lstb, t_stack **lsta);
-void	ra(t_stack **lst);
-void	rb(t_stack **lst);
-void	rr(t_stack **lsta, t_stack **lstb);
-void	rra(t_stack **lst);
-void	rrb(t_stack **lst);
-void	rrr(t_stack **lsta, t_stack **lstb);
-void	bucket_sort(t_stack **a, t_stack **b);
+void	sa(t_stack **lst, t_bench *bench);
+void	sb(t_stack **lst, t_bench *bench);
+void	ss(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	pa(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	pb(t_stack **lstb, t_stack **lsta, t_bench *bench);
+void	ra(t_stack **lst, t_bench *bench);
+void	rb(t_stack **lst, t_bench *bench);
+void	rr(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	rra(t_stack **lst, t_bench *bench);
+void	rrb(t_stack **lst, t_bench *bench);
+void	rrr(t_stack **lsta, t_stack **lstb, t_bench *bench);
+void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench);
 double	compute_disorder(t_stack *a);
-void	bubble_sort(t_stack **a);
-void	radix_sort(t_stack **a, t_stack **b);
+void	bubble_sort(t_stack **a, t_bench *bench);
+void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
+void	bench_total(t_bench *bench);
 int		parsearg(char *arg, t_stack **a_stack, int *strategy);
 #endif

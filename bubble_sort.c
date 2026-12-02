@@ -26,7 +26,7 @@ static int	sorted_check(t_stack *a)
 	return (mistakes);
 }
 
-void	bubble_sort(t_stack **a)
+void	bubble_sort(t_stack **a, t_bench *bench)
 {
 	size_t	i;
 	size_t	j;
@@ -40,10 +40,10 @@ void	bubble_sort(t_stack **a)
 		while (j++ < len - 1)
 		{
 			if ((*a)->content > (*a)->next->content)
-				sa(a);
-			ra(a);
+				sa(a, bench);
+			ra(a, bench);
 		}
-		ra(a);
+		ra(a, bench);
 		i++;
 	}
 }

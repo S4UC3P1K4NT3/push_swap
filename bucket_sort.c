@@ -36,7 +36,7 @@ static size_t	maxp(t_stack *b)
 	return (maxp);
 }
 
-static void	smol_sort(t_stack **a, t_stack **b)
+static void	smol_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	size_t	len;
 	size_t	pos;
@@ -51,15 +51,16 @@ static void	smol_sort(t_stack **a, t_stack **b)
 		j = 0;
 		while (j < pos)
 		{
-			rb(b);
+			rb(b, bench);
 			j++;
 		}
-		pa(a, b);
+		pa(a, b, bench);
 		i++;
 	}
 }
 
-static void	move_bucket(t_stack **a, t_stack **b, long minv, long maxv)
+static void	move_bucket(t_stack **a, t_stack **b,
+		t_bucket *bucket, t_bench *bench)
 {
 	size_t	j;
 	size_t	len;
@@ -68,55 +69,58 @@ static void	move_bucket(t_stack **a, t_stack **b, long minv, long maxv)
 	j = 0;
 	while (j++ < len)
 	{
-		if (ft_stackfirst(*a)->content >= minv
-			&& ft_stackfirst(*a)->content <= maxv)
-			pb(b, a);
+		if (ft_stackfirst(*a)->content >= bucket->min
+			&& ft_stackfirst(*a)->content <= bucket->max)
+			pb(b, a, bench);
 		else
-			ra(a);
+			ra(a, bench);
 	}
 }
 
-static void	dis(t_stack **a, t_stack **b, long min, long max)
+static void	dis(t_stack **a, t_stack **b, t_bucket *bucket, t_bench *bench)
 {
 	long	i;
-	long	minv;
-	long	maxv;
+	long	step;
+	long	start;
+	long	high;
 	long	nb;
 
 	nb = 1;
 	while (nb * nb < (long) ft_stacklen(*a))
 		nb++;
+	step = (bucket->max - bucket->min + nb - 1) / nb;
+	start = bucket->min;
+	high = bucket->max;
 	i = 0;
 	while (i < nb)
 	{
-		minv = min + i * ((max - min + nb - 1) / nb);
-		maxv = minv + (max - min + nb - 1) / nb - 1;
+		bucket->min = start + i * step;
+		bucket->max = bucket->min + step - 1;
 		if (i + 1 == nb)
-			maxv = max;
-		move_bucket(a, b, minv, maxv);
+			bucket->max = high;
+		move_bucket(a, b, bucket, bench);
 		i++;
 	}
-	smol_sort(a, b);
+	smol_sort(a, b, bench);
 }
 
-void	bucket_sort(t_stack **a, t_stack **b)
+void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	long	min;
-	long	max;
-	t_stack	*tmp;
+	t_bucket	bucket;
+	t_stack		*tmp;
 
 	if (!a || !b || ft_stacklen(*a) < 2)
 		return ;
 	tmp = ft_stackfirst(*a);
-	min = tmp->content;
-	max = tmp->content;
+	bucket.min = tmp->content;
+	bucket.max = tmp->content;
 	while (tmp)
 	{
-		if (tmp->content < min)
-			min = tmp->content;
-		if (tmp->content > max)
-			max = tmp->content;
+		if (tmp->content < bucket.min)
+			bucket.min = tmp->content;
+		if (tmp->content > bucket.max)
+			bucket.max = tmp->content;
 		tmp = tmp->next;
 	}
-	dis(a, b, min, max);
+	dis(a, b, &bucket, bench);
 }

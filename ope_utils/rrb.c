@@ -12,7 +12,7 @@
 
 #include "../push_swap.h"
 
-void	rrb(t_stack **lst)
+void	rrb(t_stack **lst, t_bench *bench)
 {
 	t_stack	*tmp;
 	t_stack	*last;
@@ -26,5 +26,7 @@ void	rrb(t_stack **lst)
 	last->next = tmp;
 	tmp->prev = last;
 	*lst = last;
+	if (bench)
+		bench->nb_rrb++;
 	ft_printf("rrb\n");
 }
