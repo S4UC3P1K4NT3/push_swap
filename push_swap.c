@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/13 09:39:58 by username         #+#    #+#              */
-/*   Updated: 2026/12/02 03:57:51 by username        ###   ########.fr        */
+/*   Updated: 2026/12/02 03:59:07 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,8 @@ double	compute_disorder(t_stack *a)
 
 static int	sort(int *strategy, t_stack **a, t_stack **b)
 {
-	if (compute_disorder == 0.0)
+	printf("%d\n", compute_disorder(*a));
+	if (compute_disorder(*a) == 0.0)
 		return (print_nodes(*a));
 	if (*strategy == 3)
 		return (radix_sort(a, b), print_nodes(*a));
