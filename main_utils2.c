@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 10:53:54 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/01 13:01:37 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:21:30 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,13 @@ static void	freetab(char **tab)
 	free(tab);
 }
 
-static int	addnmb(char *word, t_stack **a_stack, int *strategy)
+static int addnmb(char * word, t_stack * *a_stack, int * strategy,
+	int	*bench_enabled)
 {
 	int	check;
 
+	if (is_flag(word, "--bench"))
+		return (*bench_enabled = 1, 0);
 	check = check4flags(word);
 	if (check > 0 && *strategy == 5)
 		*strategy = check;
@@ -36,7 +39,7 @@ static int	addnmb(char *word, t_stack **a_stack, int *strategy)
 	return (0);
 }
 
-int	parsearg(char *arg, t_stack **a_stack, int *strategy)
+int	parsearg(char *arg, t_stack **a, int *strategy, int *bench_on)
 {
 	char	**tab;
 	int		j;
@@ -52,6 +55,6 @@ int	parsearg(char *arg, t_stack **a_stack, int *strategy)
 	if (!tab || !tab[0])
 		return (freetab(tab), -1);
 	while (tab[j] && error == 0)
-		error = addnmb(tab[j++], a_stack, strategy);
+		error = addnmb(tab[j++], a, strategy, bench_on);
 	return (freetab(tab), error);
 }

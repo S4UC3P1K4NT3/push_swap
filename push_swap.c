@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 17:06:30 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:24:40 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,7 @@ int	main(int argc, char *argv[])
 {
 	int		strategy;
 	int		i;
+	int		bench_enabled;
 	t_stack	*a_stack;
 	t_stack	*b_stack;
 	t_bench	bench;
@@ -103,17 +104,21 @@ int	main(int argc, char *argv[])
 	a_stack = NULL;
 	b_stack = NULL;
 	strategy = 5;
+	bench_enabled = 0;
 	i = 1;
 	ft_bzero(&bench, sizeof(bench));
 	if (argc == 1)
 		return (0);
 	while (i < argc)
 	{
-		if (parsearg(argv[i++], &a_stack, &strategy) < 0)
+		if (parsearg(argv[i++], &a_stack, &strategy, &bench_enabled) < 0)
 			return (ft_putstr_fd("Error\n", 2));
 	}
 	if (ft_stacklen(a_stack) == 0)
 		return (ft_putstr_fd("Error\n", 2));
 	disorder = compute_disorder(a_stack);
-	return (sort(&strategy, &a_stack, &b_stack, &bench));
+	sort(&strategy, &a_stack, &b_stack, &bench);
+	if (bench_enabled)
+		return (benchmark(disorder, strategy, &bench));
+	return (0);
 }

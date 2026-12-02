@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:55:38 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/12/02 18:08:22 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:24:29 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ static void	bench_total(t_bench *bench)
 	bench->total_ops = bench->nb_pa + bench->nb_pb + bench->nb_ra
 	+bench->nb_rb + bench->nb_rr + bench->nb_rra + bench->nb_rrb
 	+bench->nb_rrr + bench->nb_sa + bench->nb_sb + bench->nb_ss;
-	ft_printf("\nle total des ops dans bench_total: %d\n", bench->total_ops);
 }
 
 static void	print_all_ops(t_bench *bench)
@@ -68,7 +67,7 @@ static void	get_strategy(int strategy, double disorder)
 	}
 }
 
-void	print_bench(double disorder, int strategy, t_bench *bench)
+static int	print_bench(double disorder, int strategy, t_bench *bench)
 {
 	int	tni;
 	int	taolf;
@@ -77,6 +76,7 @@ void	print_bench(double disorder, int strategy, t_bench *bench)
 	taolf = 0;
 	tni = (int)(disorder * 10000 + 0.5);
 	taolf = tni % 100;
+	bench_total(bench);
 	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(tni / 100, 2);
 	ft_putchar_fd('.', 2);
@@ -89,4 +89,11 @@ void	print_bench(double disorder, int strategy, t_bench *bench)
 	ft_putnbr_fd(bench->total_ops, 2);
 	ft_putchar_fd('\n', 2);
 	print_all_ops(bench);
+	return (0);
+}
+
+int	benchmark(double disorder, int strategy, t_bench *bench)
+{
+	bench_total(bench);
+	return (print_bench(disorder, strategy, bench));
 }

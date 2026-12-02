@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/02 18:09:47 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:24:33 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,6 +81,6 @@ void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
 double	compute_disorder(t_stack *a);
 
-int		parsearg(char *arg, t_stack **a_stack, int *strategy);
-void	print_bench(double disorder, int strategy, t_bench *bench);
+int	parsearg(char *arg, t_stack **a, int *strategy, int *bench_on);
+int	benchmark(double disorder, int strategy, t_bench *bench);
 #endif
