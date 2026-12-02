@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/02 15:09:22 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:08:43 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,13 @@ typedef struct s_bucket
 	long	max;
 }	t_bucket;
 
+typedef struct s_radix
+{
+	size_t	len;
+	int		bit;
+	t_bench	*bench;
+}	t_radix;
+
 typedef struct s_bench
 {
 	char	*strategy_name;
@@ -46,13 +53,6 @@ typedef struct s_bench
 	int		nb_sb;
 	int		nb_ss;
 }	t_bench;
-
-typedef struct s_radix
-{
-	size_t	len;
-	int		bit;
-	t_bench	*bench;
-}	t_radix;
 
 int		check4flags(char *str);
 int		is_integer(char *str);
@@ -81,4 +81,5 @@ void	bubble_sort(t_stack **a, t_bench *bench);
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	bench_total(t_bench *bench);
 int		parsearg(char *arg, t_stack **a_stack, int *strategy);
+void	print_bench(double disorder, int strategy, t_bench *bench);
 #endif
