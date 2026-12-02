@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 15:10:22 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:05:39 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,22 @@
 static int	print_nodes(t_stack *stack)
 {
 	stack = ft_stackfirst(stack);
+	// ft_printf("=====================================================");
+	// ft_printf("==================\n\n");
+	// ft_printf("██████╗ ██╗   ██╗███████╗██╗  ██╗    ");
+	// ft_printf("███████╗██╗    ██╗ █████╗ ██████╗ \n");
+	// ft_printf("██╔══██╗██║   ██║██╔════╝██║  ██║    ");
+	// ft_printf("██╔════╝██║    ██║██╔══██╗██╔══██╗\n");
+	// ft_printf("██████╔╝██║   ██║███████╗███████║    ");
+	// ft_printf("███████╗██║ █╗ ██║███████║██████╔╝\n");
+	// ft_printf("██╔═══╝ ██║   ██║╚════██║██╔══██║    ");
+	// ft_printf("╚════██║██║███╗██║██╔══██║██╔═══╝ \n");
+	// ft_printf("██║     ╚██████╔╝███████║██║  ██║    ");
+	// ft_printf("███████║╚███╔███╔╝██║  ██║██║     \n");
+	// ft_printf("╚═╝      ╚═════╝ ╚══════╝╚═╝  ╚═╝    ");
+	// ft_printf("╚══════╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝     \n");
+	// ft_printf("=====================================================");
+	// ft_printf("==================\n\n");
 	while (stack != NULL)
 	{
 		ft_printf("%d ", stack->content);
@@ -82,12 +98,13 @@ int	main(int argc, char *argv[])
 	t_stack	*a_stack;
 	t_stack	*b_stack;
 	t_bench	bench;
+	double	disorder;
 
-	ft_bzero(&bench, sizeof(bench));
 	a_stack = NULL;
 	b_stack = NULL;
 	strategy = 5;
 	i = 1;
+	ft_bzero(&bench, sizeof(bench));
 	if (argc == 1)
 		return (0);
 	while (i < argc)
@@ -97,5 +114,6 @@ int	main(int argc, char *argv[])
 	}
 	if (ft_stacklen(a_stack) == 0)
 		return (ft_putstr_fd("Error\n", 2));
+	disorder = compute_disorder(a_stack);
 	return (sort(&strategy, &a_stack, &b_stack, &bench));
 }
