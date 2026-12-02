@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 18:43:01 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:04:35 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,18 +47,24 @@ static void	sort(int *strategy, t_stack **a, t_stack **b, t_bench *bench)
 		return ;
 	if (*strategy == 3)
 		return (radix_sort(a, b, bench));
-	else if (*strategy == 2)
+	if (*strategy == 2)
 		return (bucket_sort(a, b, bench));
-	else if (*strategy == 1)
+	if (*strategy == 1)
 		return (bubble_sort(a, bench));
+	if (compute_disorder(*a) < 0.2)
+	{
+		*strategy = 1;
+		return (bubble_sort(a, bench));
+	}
+	if (compute_disorder(*a) >= 0.2 && compute_disorder(*a) < 0.5)
+	{
+		*strategy = 2;
+		return (bucket_sort(a, b, bench));
+	}
 	else
 	{
-		if (compute_disorder(*a) < 0.2)
-			return (bubble_sort(a, bench));
-		else if (compute_disorder(*a) >= 0.2 && compute_disorder(*a) < 0.5)
-			return (bucket_sort(a, b, bench));
-		else
-			return (radix_sort(a, b, bench));
+		*strategy = 3;
+		return (radix_sort(a, b, bench));
 	}
 }
 
