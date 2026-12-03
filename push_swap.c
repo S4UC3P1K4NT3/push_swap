@@ -3,14 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/13 09:39:58 by username          #+#    #+#             */
-/*   Updated: 2026/12/02 19:04:35 by jeguiber         ###   ########.fr       */
+/*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
+/*   Updated: 2026/12/03 10:57:28 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	freestacks(t_stack **a)
+{
+	if (!a || !*a)
+		return ;
+	if (!(*a)->next)
+		return (free(*a));
+	*a = ft_stackfirst(*a)->next;
+	while (*a)
+	{
+		free((*a)->prev);
+		*a = (*a)->next;
+	}
+	free(*a);
+}
 
 double	compute_disorder(t_stack *a)
 {
@@ -88,5 +103,5 @@ int	main(int argc, char *argv[])
 	sort(&main.strat, &main.a, &main.b_stack, &main.bench);
 	if (main.b_on)
 		return (benchmark(main.disorder, main.strat, &main.bench));
-	return (0);
+	return (freestacks(&main.a), freestacks(&main.b_stack), 0);
 }

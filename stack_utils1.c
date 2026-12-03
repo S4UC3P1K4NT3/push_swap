@@ -6,7 +6,7 @@
 /*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:15:08 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/11/20 13:13:07 by gtomasin         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:37:54 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ t_stack	*new_stack(int content)
 	new->prev = NULL;
 	new->content = content;
 	new->next = NULL;
-	return ((new));
+	return (new);
 }
 
 t_stack	*ft_stacklast(t_stack *lst)
