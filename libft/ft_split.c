@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 22:15:17 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/04 10:09:49 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/04 12:55:49 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,3 +78,13 @@ char	**ft_split(char *str)
 	arr[i] = NULL;
 	return (arr);
 }
+// #include <stdio.h>
+
+// int	main(void)
+// {
+// 	char	**test = ft_split("          1     \t        2      3  ");
+
+// 	while (*test)
+// 		printf("%s\n", *test++);
+// 	return (0);
+// }
