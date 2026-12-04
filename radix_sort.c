@@ -12,97 +12,86 @@
 
 #include "push_swap.h"
 
-static int	compare_int(const void *left, const void *right)
+static int      sorted_check(t_stack *a)
 {
-	int	a;
-	int	b;
+        int     mistakes;
 
-	a = *(const int *)left;
-	b = *(const int *)right;
-	return ((a > b) - (a < b));
+        mistakes = 0;
+        while (a->next)
+        {
+                if (a->content > a->next->content)
+                        mistakes += 1;
+                a = a->next;
+        }
+        return (mistakes);
 }
 
-static size_t	rank_value(int *values, size_t len, int value)
+static int      bnrylen(int max_rank)
 {
-	size_t	low;
-	size_t	high;
-	size_t	mid;
+        int     i;
 
-	low = 0;
-	high = len;
-	while (low < high)
-	{
-		mid = low + (high - low) / 2;
-		if (values[mid] < value)
-			low = mid + 1;
-		else
-			high = mid;
-	}
-	return (low);
+        i = 0;
+        while (max_rank)
+        {
+                i++;
+                max_rank /= 2;
+        }
+        return (i);
 }
 
-static int	normalize(t_stack *a, size_t len)
+static int      ranknmb(t_stack *a, t_stack *b, int value)
 {
-	t_stack	*node;
-	int		*values;
-	size_t	i;
+        int     i;
 
-	values = malloc(sizeof(int) * len);
-	if (!values)
-		return (0);
-	node = ft_stackfirst(a);
-	i = 0;
-	while (node)
-	{
-		values[i++] = node->content;
-		node = node->next;
-	}
-	qsort(values, len, sizeof(*values), compare_int);
-	node = ft_stackfirst(a);
-	while (node)
-	{
-		node->content = (int)rank_value(values, len, node->content);
-		node = node->next;
-	}
-	return (free(values), 1);
+        i = 0;
+        a = ft_stackfirst(a);
+        while (a)
+        {
+                if (a->content < value)
+                        i++;
+                a = a->next;
+        }
+        b = ft_stackfirst(b);
+        while (b)
+        {
+                if (b->content < value)
+                        i++;
+                b = b->next;
+        }
+        return (i);
 }
 
-static void	radix_pass(t_stack **a, t_stack **b, t_radix *radix)
+static void     radix_uno(t_stack **a, t_stack **b, t_radix *radix)
 {
-	size_t	i;
+        size_t  i;
+        int             j;
 
-	i = 0;
-	while (i++ < radix->len)
-	{
-		if (((ft_stackfirst(*a)->content >> radix->bit) & 1) == 0)
-			pb(b, a, radix->bench);
-		else
-			ra(a, radix->bench);
-	}
-	while (*b)
-		pa(a, b, radix->bench);
+        i = 0;
+        while (i++ < radix->len)
+        {
+                j = ranknmb(*a, *b, ft_stackfirst(*a)->content);
+                if (((j >> radix->bit) & 1) == 0)
+                        pb(b, a, radix->bench);
+                else
+                        ra(a, radix->bench);
+        }
+        while (*b)
+                pa(a, b, radix->bench);
 }
 
-void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
+void    radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	size_t	len;
-	int		bit;
-	int		bits;
+        size_t  len;
+        int             i;
+        int             j;
 
-	if (!a || !b || ft_stacklen(*a) < 2)
-		return ;
-	len = ft_stacklen(*a);
-	if (!normalize(*a, len))
-		return ;
-	len--;
-	bits = 0;
-	while (len > 0)
-	{
-		bits++;
-		len >>= 1;
-	}
-	len = ft_stacklen(*a);
-	bit = 0;
-	while (bit < bits)
-		radix_pass(a, b, &(t_radix){len, bit++, bench});
+        if (!a || !b)
+                return ;
+        len = ft_stacklen(*a);
+        if (len < 2)
+                return ;
+        i = bnrylen((int) len - 1);
+        j = 0;
+        while (j < i && sorted_check(*a) > 0)
+                radix_uno(a, b, &(t_radix){len, j++, bench});
 }
