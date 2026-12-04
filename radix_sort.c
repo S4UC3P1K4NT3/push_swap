@@ -12,25 +12,33 @@
 
 #include "push_swap.h"
 
-static void	insertion_sort(int *values, size_t len)
+static int	compare_int(const void *left, const void *right)
 {
-	size_t	i;
-	size_t	j;
-	int		value;
+	int	a;
+	int	b;
 
-	i = 1;
-	while (i < len)
+	a = *(const int *)left;
+	b = *(const int *)right;
+	return ((a > b) - (a < b));
+}
+
+static size_t	rank_value(int *values, size_t len, int value)
+{
+	size_t	low;
+	size_t	high;
+	size_t	mid;
+
+	low = 0;
+	high = len;
+	while (low < high)
 	{
-		value = values[i];
-		j = i;
-		while (j > 0 && values[j - 1] > value)
-		{
-			values[j] = values[j - 1];
-			j--;
-		}
-		values[j] = value;
-		i++;
+		mid = low + (high - low) / 2;
+		if (values[mid] < value)
+			low = mid + 1;
+		else
+			high = mid;
 	}
+	return (low);
 }
 
 static int	normalize(t_stack *a, size_t len)
@@ -49,30 +57,14 @@ static int	normalize(t_stack *a, size_t len)
 		values[i++] = node->content;
 		node = node->next;
 	}
-	insertion_sort(values, len);
+	qsort(values, len, sizeof(*values), compare_int);
 	node = ft_stackfirst(a);
 	while (node)
 	{
-		i = 0;
-		while (values[i] != node->content)
-			i++;
-		node->content = (int)i;
+		node->content = (int)rank_value(values, len, node->content);
 		node = node->next;
 	}
 	return (free(values), 1);
-}
-
-static int	bit_count(size_t len)
-{
-	int	bits;
-
-	bits = 0;
-	while (len > 0)
-	{
-		bits++;
-		len >>= 1;
-	}
-	return (bits);
 }
 
 static void	radix_pass(t_stack **a, t_stack **b, t_radix *radix)
@@ -102,7 +94,14 @@ void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 	len = ft_stacklen(*a);
 	if (!normalize(*a, len))
 		return ;
-	bits = bit_count(len - 1);
+	len--;
+	bits = 0;
+	while (len > 0)
+	{
+		bits++;
+		len >>= 1;
+	}
+	len = ft_stacklen(*a);
 	bit = 0;
 	while (bit < bits)
 		radix_pass(a, b, &(t_radix){len, bit++, bench});

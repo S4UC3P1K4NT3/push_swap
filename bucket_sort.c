@@ -54,13 +54,13 @@ static void	smol_sort(t_stack **a, t_stack **b, t_bench *bench)
 		}
 		else
 			while (pos--)
-			rb(b, bench);
+				rb(b, bench);
 		pa(a, b, bench);
 	}
 }
 
-static void move_bucket(t_stack * *a, t_stack * *b, t_bucket * bucket,
-	t_bench	*bench)
+static void	move_bucket(t_stack **a, t_stack **b, t_bucket *bucket,
+	t_bench *bench)
 {
 	size_t	len;
 	size_t	i;
