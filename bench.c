@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 07:55:38 by jeguiber          #+#    #+#             */
-/*   Updated: 2026/12/02 19:23:04 by jeguiber         ###   ########.fr       */
+/*   Created: 2026/11/30 07:55:38 by gtomasin          #+#    #+#             */
+/*   Updated: 2026/12/04 15:41:45 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ static int	print_bench(double disorder, int strategy, t_bench *bench)
 	return (0);
 }
 
-int	benchmark(double disorder, int strategy, t_bench *bench)
+int	ben(double disorder, int strategy, t_bench *bench)
 {
 	if (disorder != disorder)
 		disorder = 0.0;

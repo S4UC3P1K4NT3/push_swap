@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
+/*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:33:37 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/02 19:22:29 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:39:25 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ typedef struct s_main
 	t_stack	*a;
 	t_stack	*b_stack;
 	t_bench	bench;
-	double	disorder;
+	double	di;
 }	t_main;
 
 int		check4flags(char *str);
@@ -90,5 +90,5 @@ void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
 double	compute_disorder(t_stack *a);
 int		parsearg(char *arg, t_stack **a, int *strategy, int *bench_on);
-int		benchmark(double disorder, int strategy, t_bench *bench);
+int		ben(double disorder, int strategy, t_bench *bench);
 #endif

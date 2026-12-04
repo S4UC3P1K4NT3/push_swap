@@ -6,7 +6,7 @@
 /*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/04 09:55:54 by gtomasin         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:40:04 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,13 +98,13 @@ int	main(int argc, char *argv[])
 	while (main.i < argc)
 	{
 		if (parsearg(argv[main.i++], &main.a, &main.strat, &main.b_on) < 0)
-			return (ft_putstr_fd("Error\n", 2));
+			return (freestacks(&main.a), ft_putstr_fd("Error\n", 2));
 	}
 	if (!ft_stacklen(main.a))
-		return (ft_putstr_fd("Error\n", 2));
-	main.disorder = compute_disorder(main.a);
+		return (freestacks(&main.a), ft_putstr_fd("Error\n", 2));
+	main.di = compute_disorder(main.a);
 	sort(&main.strat, &main.a, &main.b_stack, &main.bench);
 	if (main.b_on)
-		return (benchmark(main.disorder, main.strat, &main.bench));
+		return (freestacks(&main.a), ben(main.di, main.strat, &main.bench));
 	return (freestacks(&main.a), freestacks(&main.b_stack), 0);
 }
