@@ -47,15 +47,6 @@ typedef struct s_bucket
 	long	max;
 }	t_bucket;
 
-typedef struct s_chunk_plan
-{
-	size_t	size;
-	size_t	count;
-	size_t	current;
-	size_t	min;
-	size_t	max;
-}	t_chunk_plan;
-
 typedef struct s_radix
 {
 	size_t	len;
@@ -96,9 +87,6 @@ void	rrb(t_stack **lst, t_bench *bench);
 void	rrr(t_stack **lsta, t_stack **lstb, t_bench *bench);
 void	bubble_sort(t_stack **a, t_bench *bench);
 void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench);
-int		bucket_normalize(t_stack *a, size_t len);
-size_t	bucket_find_chunk(t_stack *a, size_t min, size_t max);
-void	bucket_pull_back(t_stack **a, t_stack **b, t_bench *bench);
 void	radix_sort(t_stack **a, t_stack **b, t_bench *bench);
 double	compute_disorder(t_stack *a);
 int		parsearg(char *arg, t_stack **a, int *strategy, int *bench_on);
