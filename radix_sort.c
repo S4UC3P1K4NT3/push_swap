@@ -93,8 +93,5 @@ void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 	i = bnrylen((int) len - 1);
 	j = 0;
 	while (j < i && sorted_check(*a) > 0)
-		radix_uno(a, b, &(t_radix)
-		{
-		len, j++, bench
-});
+		radix_uno(a, b, &(t_radix){len, j++, bench});
 }
