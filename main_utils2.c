@@ -3,14 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   main_utils2.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 10:53:54 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/04 09:47:17 by gtomasin         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:34:24 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static int	ft_isspace(char c)
+{
+	return (c == 32 || (c <= 13 && c >= 9));
+}
 
 static void	freetab(char **tab)
 {
@@ -56,9 +61,9 @@ int	parsearg(char *arg, t_stack **a, int *strategy, int *bench_on)
 	i = 0;
 	j = 0;
 	error = 0;
-	while (arg[i] && (arg[i] != ' ' || (arg[i] < 13 && arg[i] > 9)))
+	while (arg[i] && (ft_isspace(arg[i])))
 		i++;
-	tab = ft_split(arg, ' ');
+	tab = ft_split(arg);
 	if (!tab || !tab[0])
 		return (freetab(tab), -1);
 	while (tab[j] && error == 0)

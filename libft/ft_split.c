@@ -3,142 +3,78 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 22:15:17 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/03 10:17:40 by gtomasin         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:09:49 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static char	*get_word(const char *s, size_t i, char c)
+static int	ft_isspace(char c)
 {
-	char	*word;
-	size_t	in;
-
-	in = i;
-	while (s[i] != c && s[i] != 0)
-		i++;
-	word = malloc((i - in + 1) * sizeof(char));
-	if (!word)
-		return (NULL);
-	i = in;
-	in = 0;
-	while (s[i] != c && s[i] != 0)
-	{
-		word[in] = s[i];
-		i++;
-		in++;
-	}
-	word[in] = 0;
-	return (word);
+	return (c == 32 || (c <= 13 && c >= 9));
 }
 
-static size_t	count_words(char const *s, char c)
+static int	count_words(char *str)
 {
-	size_t	t;
-	size_t	count;
+	int	count;
 
 	count = 0;
-	t = 0;
-	while (s[t])
+	while (*str)
 	{
-		if ((s[t] != c && s[t + 1] == c) || (s[t] != c && s[t + 1] == 0))
+		while (*str && ft_isspace(*str))
+			str++;
+		if (*str && !ft_isspace(*str))
 		{
 			count++;
+			while (*str && !ft_isspace(*str))
+				str++;
 		}
-		t++;
 	}
 	return (count);
 }
 
-static size_t	skip_word_index(const char *s, size_t i, char c)
+static char	*malloc_word(char *str)
 {
-	while (s[i] != c && s[i] != 0)
-		i++;
-	while (s[i] == c && s[i] != 0)
-		i++;
-	return (i);
-}
+	char	*word;
+	int		i;
 
-static void	*safety(char **res, size_t i)
-{
-	while (i > 0)
-		free(res[--i]);
-	free(res);
-	return (NULL);
-}
-
-char	**ft_split(char const *s, char c)
-{
-	char	**res;
-	size_t	index;
-	size_t	i;
-
-	if (!s)
-		return (NULL);
 	i = 0;
-	index = 0;
-	while (s[index] == c)
-		index++;
-	res = malloc((count_words(s, c) + 1) * sizeof(char *));
-	if (!res)
-		return (NULL);
-	while (i < count_words(s, c))
+	while (str[i] && !ft_isspace(str[i]))
+		i++;
+	word = (char *) malloc(sizeof(char) * (i + 1));
+	i = 0;
+	while (str[i] && !ft_isspace(str[i]))
 	{
-		res[i] = get_word(s, index, c);
-		if (!res[i])
-			return (safety(res, i));
-		index = skip_word_index(s, index, c);
+		word[i] = str[i];
 		i++;
 	}
-	res[i] = NULL;
-	return (res);
+	word[i] = '\0';
+	return (word);
 }
 
-// #include <stdio.h>
+char	**ft_split(char *str)
+{
+	char	**arr;
+	int		i;
 
-// int	main(void)
-// {
-// 	char	*in[] =
-// 	{
-// 		"", "   ", ",,,", "abc", "ab cd", "  ab cd  efg ",
-// 		",a,b", "a,b,", ",,a,,b,,", "a b c d", " a ", "hello world",
-// 		"xxaxxbxx"
-// 	};
-// 	char	sep[] =
-// 	{
-// 		' ', ' ', ',', ' ', ' ', ' ', ',', ',', ',', ' ',
-// 		' ', ',', 'x'
-// 	};
-// 	char	*exp[] =
-// 	{
-// 		"{NULL}", "{NULL}", "{NULL}", "{abc, NULL}",
-// 		"{ab, cd, NULL}", "{ab, cd, efg, NULL}", "{a, b, NULL}",
-// 		"{a, b, NULL}", "{a, b, NULL}", "{a, b, c, d, NULL}",
-// 		"{a, NULL}", "{hello world, NULL}", "{a, b, NULL}"
-// 	};
-// 	char	**tab;
-// 	int		t;
-// 	int		i;
-
-// 	t = 0;
-// 	while (t < 13)
-// 	{
-// 		tab = ft_split(in[t], sep[t]);
-// 		printf("Test %2d : ft_split(\"%s\", '%c')\n", t + 1, in[t], sep[t]);
-// 		printf("   obtenu  : {");
-// 		i = 0;
-// 		while (tab && tab[i])
-// 		{
-// 			printf("%s, ", tab[i]);
-// 			free(tab[i]);
-// 			i++;
-// 		}
-// 		printf("NULL}\n   attendu : %s\n\n", exp[t]);
-// 		free(tab);
-// 		t++;
-// 	}
-// 	return (0);
-// }
+	i = 0;
+	arr = NULL;
+	arr = malloc(sizeof(char *) * (count_words(str) + 1));
+	while (*str)
+	{
+		while (*str && ft_isspace(*str))
+			str++;
+		if (*str && !ft_isspace(*str))
+		{
+			arr[i] = malloc_word(str);
+			i++;
+			while (*str && !ft_isspace(*str))
+				str++;
+		}
+	}
+	arr[i] = NULL;
+	return (arr);
+}
