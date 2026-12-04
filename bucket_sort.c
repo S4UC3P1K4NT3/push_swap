@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:48:03 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/01 11:40:15 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:48:41 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,14 +58,14 @@ static void	smol_sort(t_stack **a, t_stack **b, t_bench *bench)
 		}
 		else
 			while (j++ < pos)
-				rb(b, bench);
+			rb(b, bench);
 		pa(a, b, bench);
 		i++;
 	}
 }
 
-static void	move_bucket(t_stack **a, t_stack **b,
-		t_bucket *bucket, t_bench *bench)
+static void move_bucket(t_stack * *a, t_stack * *b,
+	t_bucket	*bucket, t_bench *bench)
 {
 	size_t	j;
 	size_t	len;
@@ -77,13 +77,13 @@ static void	move_bucket(t_stack **a, t_stack **b,
 	while (j++ < len)
 	{
 		if (ft_stackfirst(*a)->content >= bucket->min
-			&& ft_stackfirst(*a)->content <= bucket->max)
+				&& ft_stackfirst(*a)->content <= bucket->max)
 		{
 			pb(b, a, bench);
 			blen++;
 			if (ft_stackfirst(*b)->content
-				< bucket->min + (bucket->max - bucket->min) / 2)
-				rb(b, bench);
+					< bucket->min + (bucket->max - bucket->min) / 2)
+			rb(b, bench);
 		}
 		else if (blen > 1)
 			rr(a, b, bench);
