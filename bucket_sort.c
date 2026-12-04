@@ -2,140 +2,81 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   bucket_sort.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
+/*                                                    +:+ +:+         +:+    */
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:48:03 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/01 11:40:15 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:40:04 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static size_t	maxp(t_stack *b)
+static void	rotate_a(t_stack **a, t_bench *bench, size_t pos, size_t len)
 {
-	t_stack	*tmp;
-	size_t	pos;
-	size_t	maxp;
-	int		max;
-
-	tmp = ft_stackfirst(b);
-	max = tmp->content;
-	maxp = 0;
-	pos = 0;
-	while (tmp)
+	if (pos <= len / 2)
 	{
-		if (tmp->content > max)
-		{
-			max = tmp->content;
-			maxp = pos;
-		}
-		tmp = tmp->next;
-		pos++;
-	}
-	return (maxp);
-}
-
-static void	smol_sort(t_stack **a, t_stack **b, t_bench *bench)
-{
-	size_t	len;
-	size_t	pos;
-	size_t	i;
-	size_t	j;
-	size_t	current_len;
-
-	len = ft_stacklen(*b);
-	i = 0;
-	while (i < len)
-	{
-		current_len = ft_stacklen(*b);
-		pos = maxp(*b);
-		j = 0;
-		if (pos > current_len / 2)
-		{
-			while (j++ < current_len - pos)
-				rrb(b, bench);
-		}
-		else
-			while (j++ < pos)
-				rb(b, bench);
-		pa(a, b, bench);
-		i++;
-	}
-}
-
-static void	move_bucket(t_stack **a, t_stack **b,
-		t_bucket *bucket, t_bench *bench)
-{
-	size_t	j;
-	size_t	len;
-	size_t	blen;
-
-	len = ft_stacklen(*a);
-	blen = ft_stacklen(*b);
-	j = 0;
-	while (j++ < len)
-	{
-		if (ft_stackfirst(*a)->content >= bucket->min
-			&& ft_stackfirst(*a)->content <= bucket->max)
-		{
-			pb(b, a, bench);
-			blen++;
-			if (ft_stackfirst(*b)->content
-				< bucket->min + (bucket->max - bucket->min) / 2)
-				rb(b, bench);
-		}
-		else if (blen > 1)
-			rr(a, b, bench);
-		else
+		while (pos-- > 0)
 			ra(a, bench);
 	}
+	else
+	{
+		pos = len - pos;
+		while (pos-- > 0)
+			rra(a, bench);
+	}
 }
 
-static void	dis(t_stack **a, t_stack **b, t_bucket *bucket, t_bench *bench)
+static void	push_chunk(t_stack **a, t_stack **b, t_bench *bench,
+				t_chunk_plan *plan)
 {
-	long	i;
-	long	step;
-	long	start;
-	long	high;
-	long	nb;
+	size_t	len;
+	size_t	pos;
 
-	nb = 1;
-	while (nb * nb < (long) ft_stacklen(*a))
-		nb++;
-	step = (bucket->max - bucket->min + nb - 1) / nb;
-	start = bucket->min;
-	high = bucket->max;
-	i = 0;
-	while (i < nb)
+	len = ft_stacklen(*a);
+	while (len > 0)
 	{
-		bucket->min = start + i * step;
-		bucket->max = bucket->min + step - 1;
-		if (i + 1 == nb)
-			bucket->max = high;
-		move_bucket(a, b, bucket, bench);
-		i++;
+		pos = bucket_find_chunk(*a, plan->min, plan->max);
+		if (pos == len)
+			break ;
+		rotate_a(a, bench, pos, len);
+		pb(b, a, bench);
+		if ((size_t)ft_stackfirst(*b)->content
+			< plan->min + plan->size / 2)
+			rb(b, bench);
+		len--;
 	}
-	smol_sort(a, b, bench);
+}
+
+static void	push_chunks(t_stack **a, t_stack **b, t_bench *bench, size_t len)
+{
+	t_chunk_plan	plan;
+
+	plan.size = len / 16;
+	if (plan.size < 1)
+		plan.size = 1;
+	plan.count = (len + plan.size - 1) / plan.size;
+	plan.current = 0;
+	while (plan.current < plan.count)
+	{
+		plan.min = plan.current * plan.size;
+		plan.max = plan.min + plan.size - 1;
+		if (plan.max >= len)
+			plan.max = len - 1;
+		push_chunk(a, b, bench, &plan);
+		plan.current++;
+	}
 }
 
 void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	t_bucket	bucket;
-	t_stack		*tmp;
+	size_t	len;
 
 	if (!a || !b || ft_stacklen(*a) < 2)
 		return ;
-	tmp = ft_stackfirst(*a);
-	bucket.min = tmp->content;
-	bucket.max = tmp->content;
-	while (tmp)
-	{
-		if (tmp->content < bucket.min)
-			bucket.min = tmp->content;
-		if (tmp->content > bucket.max)
-			bucket.max = tmp->content;
-		tmp = tmp->next;
-	}
-	dis(a, b, &bucket, bench);
+	len = ft_stacklen(*a);
+	if (!bucket_normalize(*a, len))
+		return ;
+	push_chunks(a, b, bench, len);
+	bucket_pull_back(a, b, bench);
 }
