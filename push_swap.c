@@ -6,7 +6,7 @@
 /*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:39:58 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/03 10:57:28 by gtomasin         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:55:54 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,18 @@
 
 void	freestacks(t_stack **a)
 {
+	void	*tmp;
+
 	if (!a || !*a)
 		return ;
 	if (!(*a)->next)
 		return (free(*a));
-	*a = ft_stackfirst(*a)->next;
+	*a = ft_stackfirst(*a);
 	while (*a)
 	{
-		free((*a)->prev);
+		tmp = *a;
 		*a = (*a)->next;
+		free(tmp);
 	}
 	free(*a);
 }

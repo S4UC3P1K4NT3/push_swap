@@ -6,7 +6,7 @@
 /*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 10:53:54 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/03 10:38:14 by gtomasin         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:47:17 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	freetab(char **tab)
 	int	i;
 
 	i = 0;
-	while (tab && tab[i])
+	while (*tab && tab[i])
 	{
 		free(tab[i]);
 		i++;

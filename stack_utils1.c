@@ -6,7 +6,7 @@
 /*   By: gtomasin <gtomasin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:15:08 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/03 10:37:54 by gtomasin         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:50:32 by gtomasin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ void	ft_stackadd_back(t_stack **lst, int content)
 {
 	t_stack	*new;
 
+	printf("%d\n", content);
 	new = new_stack(content);
 	if (!new || !lst)
 		return ;
