@@ -6,12 +6,11 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:48:03 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/04 17:59:26 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:32:59 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <limits.h>
 
 static size_t	maxp(t_stack *b)
 {
@@ -54,13 +53,13 @@ static void	smol_sort(t_stack **a, t_stack **b, t_bench *bench)
 		}
 		else
 			while (pos--)
-				rb(b, bench);
+			rb(b, bench);
 		pa(a, b, bench);
 	}
 }
 
-static void	move_bucket(t_stack **a, t_stack **b, t_bucket *bucket,
-	t_bench *bench)
+static void move_bucket(t_stack * *a, t_stack * *b, t_bucket * bucket,
+	t_bench	*bench)
 {
 	size_t	len;
 	size_t	i;
@@ -88,8 +87,8 @@ static long	bucket_limit(t_stack *a, size_t target)
 	long	high;
 	long	mid;
 
-	low = INT_MIN;
-	high = INT_MAX;
+	low = -2147483648;
+	high = 2147483647;
 	while (low < high)
 	{
 		mid = low + (high - low) / 2;
