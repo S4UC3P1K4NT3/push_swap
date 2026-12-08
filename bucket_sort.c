@@ -6,7 +6,7 @@
 /*   By: jeguiber <jeguiber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 11:48:03 by gtomasin          #+#    #+#             */
-/*   Updated: 2026/12/08 09:54:48 by jeguiber         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:58:44 by jeguiber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,13 +53,13 @@ static void	smol_sort(t_stack **a, t_stack **b, t_bench *bench)
 		}
 		else
 			while (pos--)
-			rb(b, bench);
+				rb(b, bench);
 		pa(a, b, bench);
 	}
 }
 
-static void move_bucket(t_stack * *a, t_stack * *b, t_bucket * bucket,
-	t_bench	*bench)
+static void	move_bucket(t_stack **a, t_stack **b, t_bucket *bucket,
+		t_bench *bench)
 {
 	size_t	len;
 	size_t	i;
@@ -112,15 +112,14 @@ void	bucket_sort(t_stack **a, t_stack **b, t_bench *bench)
 	t_bucket	bucket;
 	size_t		nb;
 	size_t		i;
-	size_t		len;
 	size_t		remaining;
 	size_t		target;
 
 	if (!a || !b || ft_stacklen(*a) < 2)
 		return ;
 	nb = 1;
-	len = ft_stacklen(*a);
-	while (nb * nb < len)
+	bucket.len = ft_stacklen(*a);
+	while (nb * nb < bucket.len)
 		nb++;
 	i = 0;
 	while (i < nb)
